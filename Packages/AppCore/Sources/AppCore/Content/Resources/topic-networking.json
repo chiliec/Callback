@@ -935,6 +935,38 @@
           "isMonospaced": false
         }
       ]
+    },
+    {
+      "id": "networking-q28",
+      "kind": "code",
+      "prompt": "The server answers this request with a `404` and an HTML error page. What happens inside `loadUser()`?",
+      "explanation": "`data(from:)` only throws for transport failures — no connection, a timeout, a cancelled task. A `404` is a completed HTTP exchange, so the call returns the HTML body normally and the failure only shows up when `JSONDecoder` can't parse it. That is why the status code on `HTTPURLResponse` has to be checked explicitly before decoding.",
+      "correctIndex": 0,
+      "rubric": null,
+      "level": "junior",
+      "codeSnippet": {
+        "filename": "LoadUser.swift",
+        "language": "swift",
+        "code": "func loadUser() async throws -> User {\n    let url = URL(string: \"https://api.example.com/user\")!\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return try JSONDecoder().decode(User.self, from: data)\n}"
+      },
+      "options": [
+        {
+          "text": "data(from:) returns normally, then decode throws a DecodingError on the HTML body",
+          "isMonospaced": false
+        },
+        {
+          "text": "data(from:) throws URLError.badServerResponse, since URLSession treats every non-2xx status as a transport failure",
+          "isMonospaced": false
+        },
+        {
+          "text": "The function returns a User whose properties are all empty, since JSONDecoder skips anything it cannot parse",
+          "isMonospaced": false
+        },
+        {
+          "text": "data(from:) retries the request on its own until the server finally answers with a 2xx status code",
+          "isMonospaced": false
+        }
+      ]
     }
   ]
 }

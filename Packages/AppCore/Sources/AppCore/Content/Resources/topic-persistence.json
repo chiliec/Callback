@@ -935,6 +935,38 @@
           "isMonospaced": false
         }
       ]
+    },
+    {
+      "id": "persistence-q28",
+      "kind": "code",
+      "prompt": "What does this print on the very first launch after a fresh install?",
+      "explanation": "Nothing has been stored under the key yet, and `integer(forKey:)` returns `0` for a missing key rather than an optional or an error. The value is read before `set` runs, so the first launch prints `0` and the second prints `1`. If you need to tell \"never set\" apart from a stored zero, use `object(forKey:)`, which returns `nil`.",
+      "correctIndex": 1,
+      "rubric": null,
+      "level": "junior",
+      "codeSnippet": {
+        "filename": "LaunchCount.swift",
+        "language": "swift",
+        "code": "let defaults = UserDefaults.standard\nlet count = defaults.integer(forKey: \"launchCount\")\ndefaults.set(count + 1, forKey: \"launchCount\")\nprint(count)"
+      },
+      "options": [
+        {
+          "text": "1, because set(_:forKey:) has already stored the incremented value by the time print runs",
+          "isMonospaced": false
+        },
+        {
+          "text": "0, because integer(forKey:) returns 0 for a missing key",
+          "isMonospaced": false
+        },
+        {
+          "text": "nil, because nothing has been stored under that key yet and the read comes back empty",
+          "isMonospaced": false
+        },
+        {
+          "text": "Nothing — reading a key that was never stored raises an exception at runtime",
+          "isMonospaced": false
+        }
+      ]
     }
   ]
 }
