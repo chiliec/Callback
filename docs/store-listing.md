@@ -67,7 +67,7 @@ Get the callback.
 
 **Copyright:** 2026 Vladimir Babin
 
-**Release notes:** Anonymous usage analytics: Callback now reports which screens are opened (screen name, app and OS version, device model — no identifiers, no answers or progress) to our own self-hosted Umami, so we can see which features matter. Everything else still works fully offline. Privacy policy updated.
+**Release notes:** Anonymous usage analytics: Callback now reports which screens are opened (screen name, app and OS version, device model — no identifiers, no answers or progress) to our own self-hosted Umami, so we can see which features matter. Everything else still works fully offline. Privacy policy updated. Also adds two junior code-review questions.
 
 **Review notes:**
 Callback works offline. No account or sign-in is required — launch the app
@@ -95,21 +95,16 @@ screen-view analytics sent to our own server.
 **Public link limit:** 100
 
 **What to test:**
-This build adds two new topics, bringing Callback to eleven. Both have the same
-depth as the rest — four lessons and a full question bank each. Nothing about
-your existing progress changes.
+This build adds anonymous screen-view analytics and two new junior-level
+code questions. Nothing about your existing progress changes.
 
-• Networking → a new topic. Read its lessons and run a practice drill; the bank
-covers URLSession, REST, JSON decoding, and related interview ground. Flag
-anything that reads wrong or renders oddly.
-• Persistence & Data → a new topic covering Core Data, SwiftData, and on-device
-storage, same lessons-plus-drill format. Work through it and flag anything off.
-• Topics list → all eleven topics should appear in the right order with the
-right accent colors, the two new ones sitting before Behavioral. Flag any wrong
-order, color, or question/lesson count.
-• Practice drills → Rapid Fire and Code Review should include the new topics
-and ramp junior → mid → senior; filtering by level should behave.
-• Review queue → getting questions wrong in the new topics should fold them
-into your weak areas and move the readiness score.
+• Analytics → the app now reports which screens are opened (screen name, app
+and OS version, device model — no identifiers, no answers or progress) to our
+own server. Everything should still work fully offline, in airplane mode, with
+no delay or error anywhere. Flag anything that stalls without a connection.
+• Networking and Persistence & Data → each gained one junior code question,
+the tenth in its practice drill. Flag anything that reads wrong or renders oddly.
+• Practice → Code Review at junior level should fill a full session and show
+only junior questions.
 • Anything else: lesson Markdown and code rendering, backgrounding mid-mock
 (the timer should survive), VoiceOver, and large Dynamic Type sizes.
