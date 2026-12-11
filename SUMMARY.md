@@ -9,7 +9,17 @@ Native iPhone app (iOS 18+) to prepare for iOS developer interviews. Local-first
 no accounts; the only network call is anonymous screen-view analytics (self-hosted Umami, `App/Shared/Analytics.swift`). Modern MV + `@Observable` + SwiftData. Two local SPM packages
 (`DesignSystem`, `AppCore`) + app target, wired via XcodeGen.
 
-## Status: live on TestFlight — builds 13 + 14 in beta testing (2026-07-30)
+## Status (2026-12-12): 0.2.1 prepped in the repo; App Store state unverified
+
+- **Content:** 11 topics (Swift, Memory, Concurrency, SwiftUI, UIKit, Networking, Persistence, Behavioral, Testing, Architecture, System Design), 4 lessons each, 299 questions; content manifest **v9**.
+- **Version:** `MARKETING_VERSION` 0.2.1, `CURRENT_PROJECT_VERSION` 24 (not yet uploaded as far as the repo shows — every past upload was followed by a bump).
+- **App Store:** 0.2.0 build 23 was resubmitted 2026-08-19 after a 5.2.5 subtitle rejection; the outcome is not recorded here. Check with `ruby scripts/asc_status.rb` before any release work.
+- **0.2.1 adds** anonymous screen-view analytics (self-hosted Umami). Before submitting it, update the App Privacy nutrition label in App Store Connect — it was published as "Data Not Collected".
+- **CI:** `.github/workflows` runs both package suites plus `CallbackTests` and `CallbackUITests` on every push and PR.
+- **Thinnest content margin:** Code Review at junior, 11 eligible against a target of 8 (`QuestionSelectorPoolTests`).
+- **Release pipeline:** `xcodegen generate` → full `xcodebuild test` → archive → export → `altool --validate-app` → `--upload-app` → `asc_testflight.rb --submit`; store copy lives in `docs/store-listing.md` and is pushed by `scripts/asc_metadata.rb`.
+
+Everything below this section is the per-phase build log from July 2026, kept for history; where it disagrees with the list above, the list wins.
 
 - **Repo:** https://github.com/chiliec/Callback (public, `main`)
 - **Spec:** `~/Develop/Pet/Journal/Projects/Callback/specs/2026-07-29-callback-design.md`
@@ -157,22 +167,6 @@ no accounts; the only network call is anonymous screen-view analytics (self-host
 - **Status tooling:** `scripts/asc_status.rb` — read-only ASC query (builds, processing/beta state, groups). Signs its own ES256 JWT with the OpenSSL stdlib, so it runs on system Ruby 2.6 with no gems.
 - **Credentials:** ASC API key `AuthKey_948K3FKL2H.p8` copied to `~/.appstoreconnect/private_keys/` (user-level, never in this repo). `ASC_KEY_ID` / `ASC_ISSUER_ID` are sourced from `~/Develop/Pet/indonesian-app/fastlane/.env` (gitignored there).
 - **Release runbook worth cribbing:** `~/Develop/Pet/indonesian-app/docs/release-ios.md` — covers the ASC gates that only surface at submit time (App Privacy must be *published*, not just answered; pricing is web-UI only; age rating + content rights are API-automatable).
-
-## Next session
-
-Build 14 is installable **right now** — the `Internals` group is attached and processing is complete. Nothing is pending in App Store Connect for TestFlight.
-
-**Next session = execute the App Store submission plan:** `~/Develop/Pet/Journal/Projects/Callback/plans/2026-07-30-callback-appstore-submission.md` (6 tasks). Start a fresh session and use `superpowers:subagent-driven-development`. Decisions already made and baked into the plan: iPhone-only device family, sim-runtime screenshot capture, App Store name `Callback` (drop the trailing period on the ASC record), privacy policy hosted on GitHub Pages from `docs/`.
-
-Two user actions gate that plan and can be done any time beforehand:
-- **Install an iOS simulator runtime** (Xcode → Settings → Components) — none are currently installed, which blocks screenshot capture entirely.
-- **Enable GitHub Pages** on `chiliec/Callback` (Settings → Pages → branch `main`, folder `/docs`) once Task 2 has pushed the files.
-
-Also worth doing independently: install build 14 via TestFlight and dogfood it. The app has never run on real hardware — only simulators — so UX findings from a real device should feed back before submission.
-
-Not yet done for an App Store submission (TestFlight internal doesn't need them): `PrivacyInfo.xcprivacy`, screenshots, store listing text, privacy-policy URL, App Privacy answers.
-
-**All tests:** 22 AppCore + 10 DesignSystem pass via `swift test`. UITest `SmokeTests` passes on iPhone 16 iOS 26.4.
 
 
 > `linear_project_id: skip` keeps Linear sync inert — change it if you want Linear tracking.
