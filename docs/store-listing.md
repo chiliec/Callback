@@ -67,7 +67,7 @@ Get the callback.
 
 **Copyright:** 2026 Vladimir Babin
 
-**Release notes:** Anonymous usage analytics: Callback now reports which screens are opened (screen name, app and OS version, device model — no identifiers, no answers or progress) to our own self-hosted Umami, so we can see which features matter. Everything else still works fully offline. Privacy policy updated. Also adds two junior code-review questions.
+**Release notes:** Two new junior-level code questions, one each in Networking and Persistence & Data, so Code Review practice at junior level has more to draw from.
 
 **Review notes:**
 Callback works offline. No account or sign-in is required — launch the app
@@ -95,13 +95,9 @@ screen-view analytics sent to our own server.
 **Public link limit:** 100
 
 **What to test:**
-This build adds anonymous screen-view analytics and two new junior-level
-code questions. Nothing about your existing progress changes.
+This build adds two new junior-level code questions. Nothing about your
+existing progress changes.
 
-• Analytics → the app now reports which screens are opened (screen name, app
-and OS version, device model — no identifiers, no answers or progress) to our
-own server. Everything should still work fully offline, in airplane mode, with
-no delay or error anywhere. Flag anything that stalls without a connection.
 • Networking and Persistence & Data → each gained one junior code question,
 the tenth in its practice drill. Flag anything that reads wrong or renders oddly.
 • Practice → Code Review at junior level should fill a full session and show

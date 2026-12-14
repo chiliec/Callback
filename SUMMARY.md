@@ -9,12 +9,11 @@ Native iPhone app (iOS 18+) to prepare for iOS developer interviews. Local-first
 no accounts; the only network call is anonymous screen-view analytics (self-hosted Umami, `App/Shared/Analytics.swift`). Modern MV + `@Observable` + SwiftData. Two local SPM packages
 (`DesignSystem`, `AppCore`) + app target, wired via XcodeGen.
 
-## Status (2026-12-12): 0.2.1 prepped in the repo; App Store state unverified
+## Status (2026-12-14): 0.2.1 live; 0.2.2 in release prep
 
 - **Content:** 11 topics (Swift, Memory, Concurrency, SwiftUI, UIKit, Networking, Persistence, Behavioral, Testing, Architecture, System Design), 4 lessons each, 299 questions; content manifest **v9**.
-- **Version:** `MARKETING_VERSION` 0.2.1, `CURRENT_PROJECT_VERSION` 24 (not yet uploaded as far as the repo shows — every past upload was followed by a bump).
-- **App Store:** 0.2.0 build 23 was resubmitted 2026-08-19 after a 5.2.5 subtitle rejection; the outcome is not recorded here. Check with `ruby scripts/asc_status.rb` before any release work.
-- **0.2.1 adds** anonymous screen-view analytics (self-hosted Umami). Before submitting it, update the App Privacy nutrition label in App Store Connect — it was published as "Data Not Collected".
+- **Version:** `MARKETING_VERSION` 0.2.2, `CURRENT_PROJECT_VERSION` 25. Bump the build number after every upload.
+- **App Store:** 0.2.1 (build 24, adds Umami screen-view analytics) has been live since 2026-10-06. The App Privacy label declares Coarse Location and Product Interaction, neither linked to the user nor used for tracking. 0.2.2 adds two junior code questions.
 - **CI:** `.github/workflows` runs both package suites plus `CallbackTests` and `CallbackUITests` on every push and PR.
 - **Thinnest content margin:** Code Review at junior, 11 eligible against a target of 8 (`QuestionSelectorPoolTests`).
 - **Release pipeline:** `xcodegen generate` → full `xcodebuild test` → archive → export → `altool --validate-app` → `--upload-app` → `asc_testflight.rb --submit`; store copy lives in `docs/store-listing.md` and is pushed by `scripts/asc_metadata.rb`.
