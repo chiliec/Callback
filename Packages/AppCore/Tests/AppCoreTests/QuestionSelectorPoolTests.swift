@@ -18,8 +18,8 @@ import Foundation
 ///
 /// Headroom at 11 topics, eligible-per-level against the target:
 /// `mock` 100–136/12, `rapidFire` 41–108/10, `systemDesign` 9/6, `behavioral`
-/// 10–11/6 — and `codeReview` **9/8 at junior**. That last one is the binding
-/// constraint: retiring two junior `.code` questions breaks Code Review for
+/// 10–11/6 — and `codeReview` **11/8 at junior**. That last one is the binding
+/// constraint: retiring four junior `.code` questions breaks Code Review for
 /// junior learners, so add before you remove.
 @Suite("Question selector pool coverage")
 struct QuestionSelectorPoolTests {

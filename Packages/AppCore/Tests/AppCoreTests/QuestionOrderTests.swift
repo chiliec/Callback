@@ -80,7 +80,7 @@ struct QuestionOrderTests {
 
         for topic in topics {
             let ranks = QuestionOrder.practice(topic.questions).map(\.level.rank)
-            #expect(ranks.count == 27, "\(topic.id) has \(ranks.count) questions")
+            #expect(ranks.count >= 27, "\(topic.id) has \(ranks.count) questions")
             #expect(ranks == ranks.sorted(), "\(topic.id) drill order steps back a band")
             #expect(ranks.first == Level.junior.rank, "\(topic.id) doesn't start junior")
             #expect(ranks.last == Level.senior.rank, "\(topic.id) doesn't end senior")
